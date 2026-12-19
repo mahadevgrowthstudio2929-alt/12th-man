@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152e">
+
+<title>12 TH MAN ORIGINAL | Cricket Intelligence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    font-family:'Inter',sans-serif;
+    background:
+    radial-gradient(circle at 50% 0%,#164c91 0%,transparent 45%),
+    radial-gradient(circle at 100% 100%,#10376b 0%,transparent 40%),
+    #030b19;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECT */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(66,160,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(66,160,255,.035) 1px,transparent 1px);
+    background-size:35px 35px;
+    pointer-events:none;
+}
+
+.glow{
+    position:fixed;
+    width:230px;
+    height:230px;
+    background:#167bff;
+    filter:blur(120px);
+    opacity:.22;
+    top:25%;
+    left:-100px;
+    animation:float 6s infinite alternate;
+}
+
+@keyframes float{
+    to{
+        transform:translate(100px,60px);
+        opacity:.35;
+    }
+}
+
+/* MAIN CARD */
+
+.card{
+    width:100%;
+    max-width:390px;
+    position:relative;
+    padding:24px 21px 19px;
+    border-radius:25px;
+    background:linear-gradient(155deg,
+    rgba(20,55,99,.97),
+    rgba(5,17,38,.99) 55%,
+    rgba(8,31,61,.98));
+    border:1px solid rgba(100,180,255,.45);
+    box-shadow:
+    0 0 35px rgba(0,119,255,.16),
+    inset 0 1px 1px rgba(255,255,255,.12),
+    0 25px 70px rgba(0,0,0,.55);
+    overflow:hidden;
+    z-index:2;
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:10%;
+    width:80%;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#61c4ff,white,#61c4ff,transparent);
+    box-shadow:0 0 15px #43aaff;
+}
+
+/* TOP LABEL */
+
+.topline{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.brand-tag{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#a9d8ff;
+}
+
+.live{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#71f5c4;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    background:#42f5b0;
+    border-radius:50%;
+    box-shadow:0 0 10px #42f5b0;
+    animation:blink 1.2s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.3;}
+}
+
+/* LOGO */
+
+.logo-box{
+    width:91px;
+    height:91px;
+    margin:0 auto 13px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:23px;
+    background:linear-gradient(145deg,#ffffff,#a8d8ff);
+    border:2px solid #8bceff;
+    box-shadow:
+    0 0 25px rgba(53,161,255,.5),
+    0 0 50px rgba(53,161,255,.15);
+    overflow:hidden;
+    animation:logoPulse 3s infinite alternate;
+}
+
+.logo-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:5px;
+}
+
+@keyframes logoPulse{
+    to{
+        box-shadow:0 0 35px rgba(65,174,255,.7);
+    }
+}
+
+/* BRAND TITLE */
+
+h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:24px;
+    line-height:1.35;
+    font-weight:900;
+    text-align:center;
+    letter-spacing:1px;
+    color:#fff;
+    text-shadow:0 0 18px rgba(74,173,255,.45);
+}
+
+.subtitle{
+    text-align:center;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#83caff;
+    font-weight:800;
+    margin-top:6px;
+}
+
+.divider{
+    width:65px;
+    height:2px;
+    margin:16px auto;
+    background:linear-gradient(90deg,transparent,#66c4ff,transparent);
+}
+
+/* DESCRIPTION */
+
+.description{
+    text-align:center;
+    font-size:11px;
+    line-height:1.7;
+    color:#b6cbe2;
+    margin-bottom:17px;
+}
+
+/* HIGHLIGHTS */
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.section-heading span:first-child{
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.8px;
+    color:white;
+}
+
+.section-heading span:last-child{
+    font-size:8px;
+    color:#7cbcff;
+    letter-spacing:1px;
+}
+
+.feature{
+    margin-bottom:12px;
+}
+
+.feature-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+}
+
+.feature-name{
+    font-size:10px;
+    font-weight:700;
+    color:#e6f3ff;
+    letter-spacing:.3px;
+}
+
+.feature-label{
+    font-family:'Orbitron',sans-serif;
+    font-size:8px;
+    color:#8bcaff;
+}
+
+.bar{
+    width:100%;
+    height:7px;
+    background:#102a4b;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(95,173,255,.18);
+}
+
+.fill{
+    height:100%;
+    width:0;
+    border-radius:20px;
+    background:linear-gradient(90deg,#1474ff,#48c6ff,#d8f5ff);
+    box-shadow:0 0 12px #38aaff;
+    animation:load 1.7s ease forwards;
+}
+
+.f1{--w:94%;}
+.f2{--w:87%;}
+.f3{--w:92%;}
+.f4{--w:85%;}
+
+@keyframes load{
+    to{width:var(--w);}
+}
+
+/* JOIN BUTTON */
+
+.join-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:11px;
+    width:100%;
+    height:53px;
+    margin-top:20px;
+    border:none;
+    border-radius:13px;
+    background:linear-gradient(110deg,#0875ed,#249fff,#65caff);
+    color:white;
+    font-family:'Orbitron',sans-serif;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:1.3px;
+    cursor:pointer;
+    text-decoration:none;
+    box-shadow:
+    0 0 18px rgba(32,145,255,.45),
+    inset 0 1px 1px rgba(255,255,255,.4);
+    transition:.3s;
+    animation:buttonGlow 2s infinite alternate;
+}
+
+.join-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 30px rgba(55,165,255,.8);
+}
+
+@keyframes buttonGlow{
+    to{
+        box-shadow:0 0 28px rgba(55,165,255,.65);
+    }
+}
+
+.telegram-icon{
+    font-size:19px;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    font-size:8px;
+    letter-spacing:1.5px;
+    color:#7295b8;
+    margin-top:17px;
+    font-weight:700;
+}
+
+.footer strong{
+    color:#9dd5ff;
+}
+
+@media(max-height:750px){
+    .card{
+        padding:18px 19px 15px;
+    }
+    .logo-box{
+        width:76px;
+        height:76px;
+        margin-bottom:9px;
+    }
+    h1{font-size:21px;}
+    .divider{margin:11px auto;}
+    .description{margin-bottom:12px;}
+    .feature{margin-bottom:9px;}
+    .join-btn{margin-top:15px;height:48px;}
+    .footer{margin-top:12px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="card">
+
+    <div class="topline">
+        <div class="brand-tag">ELITE CRICKET INTELLIGENCE</div>
+        <div class="live">
+            <span class="live-dot"></span>
+            ACTIVE
+        </div>
+    </div>
+
+    <div class="logo-box">
+        <img src="logo.png" alt="12 TH MAN ORIGINAL"
+        onerror="this.style.display='none'">
+    </div>
+
+    <h1>12 TH MAN<br>ORIGINAL</h1>
+
+    <div class="subtitle">
+        CRICKET • ANALYSIS • INSIGHTS
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="description">
+        A dedicated cricket analysis community delivering
+        match insights, structured observations and
+        game-focused research.
+    </p>
+
+    <div class="section-heading">
+        <span>OUR EXPERTISE</span>
+        <span>CORE FOCUS</span>
+    </div>
+
+    <div class="feature">
+        <div class="feature-top">
+            <span class="feature-name">CRICKET MATCH ANALYSIS</span>
+            <span class="feature-label">ELITE</span>
+        </div>
+        <div class="bar">
+            <div class="fill f1"></div>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-top">
+            <span class="feature-name">TOSS & MATCH INSIGHTS</span>
+            <span class="feature-label">FOCUSED</span>
+        </div>
+        <div class="bar">
+            <div class="fill f2"></div>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-top">
+            <span class="feature-name">CRICKET TRADING RESEARCH</span>
+            <span class="feature-label">ADVANCED</span>
+        </div>
+        <div class="bar">
+            <div class="fill f3"></div>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-top">
+            <span class="feature-name">MATCH-DAY UPDATES</span>
+            <span class="feature-label">INSIGHTS</span>
+        </div>
+        <div class="bar">
+            <div class="fill f4"></div>
+        </div>
+    </div>
+
+    <button class="join-btn" onclick="joinTelegram()">
+        <span class="telegram-icon">➤</span>
+        JOIN OFFICIAL CHANNEL
+    </button>
+
+    <div class="footer">
+        POWERED BY <strong>12 TH MAN ORIGINAL</strong>
+    </div>
+
+</div>
+
+<script>
+
+function joinTelegram(){
+
+    window.open(
+        "https://t.me/+vvN2JPP6fV9hY2I1",
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
